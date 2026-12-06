@@ -3,58 +3,322 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MONOLITH PRO — Закрытый доступ</title>
+  <title>MONOLITH PRO — Ранний доступ (v2.0)</title>
+
+  <!-- Open Graph для красивого превью в Telegram -->
+  <meta property="og:title" content="MONOLITH PRO • Закрытое бета-тестирование">
+  <meta property="og:description" content="Расширенная архитектура личной эффективности. Займите место в закрытом тесте v2.0 для участников базовой версии.">
+  <meta property="og:image" content="https://ddewer-glitch.github.io/monolith-pro/preview.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ddewer-glitch.github.io/monolith-pro/">
+  <meta name="twitter:card" content="summary_large_image">
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
     body {
-      background: #09090b; color: #fafafa;
-      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background-color: #070709;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.14) 0%, transparent 55%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      color: #f4f4f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 20px;
     }
+
     .card {
-      max-width: 440px; width: 100%;
-      background: #121215; border: 1px solid #27272a; border-radius: 16px;
-      padding: 32px 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      max-width: 460px;
+      width: 100%;
+      background: rgba(15, 15, 19, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 36px 28px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85), 0 0 30px rgba(99, 102, 241, 0.06);
+      position: relative;
+      overflow: hidden;
     }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 15%; right: 15%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(129, 140, 248, 0.6), transparent);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 8px;
+    }
+
     .badge {
-      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
-      text-transform: uppercase; color: #a1a1aa; background: #1f1f23;
-      padding: 6px 10px; border-radius: 6px; margin-bottom: 16px; border: 1px solid #2e2e34;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.12);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(99, 102, 241, 0.25);
     }
-    h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 10px; }
-    p { font-size: 14px; line-height: 1.5; color: #a1a1aa; margin-bottom: 20px; }
-    ul { list-style: none; margin-bottom: 24px; }
-    li { font-size: 13px; color: #d4d4d8; padding: 6px 0; display: flex; align-items: center; gap: 8px; }
-    li::before { content: "▸"; color: #fff; font-weight: bold; }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      background: #818cf8;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #818cf8;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .slots {
+      font-size: 11px;
+      color: #71717a;
+      font-weight: 500;
+    }
+
+    .slots span {
+      color: #e4e4e7;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      margin-bottom: 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #a1a1aa;
+      margin-bottom: 24px;
+    }
+
+    .features {
+      background: rgba(9, 9, 11, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: #d4d4d8;
+      line-height: 1.4;
+    }
+
+    .feature-item + .feature-item {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .check {
+      color: #818cf8;
+      font-weight: 800;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
     input[type="email"] {
-      width: 100%; padding: 14px; border-radius: 10px; border: 1px solid #27272a;
-      background: #09090b; color: #fff; font-size: 14px; margin-bottom: 12px; outline: none;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid #27272a;
+      background: #09090b;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    input[type="email"]:focus { border-color: #71717a; }
+
+    input[type="email"]::placeholder {
+      color: #52525b;
+    }
+
+    input[type="email"]:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+
     button {
-      width: 100%; padding: 14px; border-radius: 10px; border: none;
-      background: #fafafa; color: #09090b; font-size: 14px; font-weight: 700;
-      cursor: pointer; transition: opacity 0.2s;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: none;
+      background: #f4f4f5;
+      color: #09090b;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, background-color 0.2s;
     }
-    button:hover { opacity: 0.9; }
-    .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #52525b; }
+
+    button:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .status-box {
+      display: none;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: #a7f3d0;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .status-box.error {
+      background: rgba(239, 68, 68, 0.08);
+      border-color: rgba(239, 68, 68, 0.25);
+      color: #fecaca;
+    }
+
+    .footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #52525b;
+    }
+
+    .footer a {
+      color: #71717a;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: #a1a1aa;
+    }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="badge">Closed Beta • v2.0</div>
+    <div class="top-bar">
+      <div class="badge"><span class="dot"></span> Closed Beta • v2.0</div>
+      <div class="slots">Осталось мест: <span>4 / 25</span></div>
+    </div>
+
     <h1>MONOLITH PRO</h1>
-    <p>Следующее поколение системы личной эффективности. Для участников базовой версии открыта ранняя регистрация на закрытый тест.</p>
-    <ul>
-      <li>Облачная синхронизация и резервное копирование</li>
-      <li>Расширенная аналитика привычек и прогресса</li>
-      <li>Приоритетный доступ к новым модулям</li>
-    </ul>
-    <form action="https://formspree.io/f/mrpkgyyw" method="POST">
-      <input type="email" name="email" placeholder="Введите ваш Email для инвайта..." required>
-      <button type="submit">Подать заявку на PRO-доступ</button>
+    <p class="subtitle">Расширенная архитектура фокуса и контроля. Для пользователей базовой сборки открыта верификация в закрытый тест v2.0.</p>
+
+    <div class="features">
+      <div class="feature-item">
+        <span class="check">✓</span>
+        <span><strong>Сквозная синхронизация:</strong> зашифрованное облачное резервирование данных и матриц прогресса.</span>
+      </div>
+      <div class="feature-item">
+        <span class="check">✓</span>
+        <span><strong>Глубокая телеметрия:</strong> расширенная аналитика ритмов, отчёты эффективности и экспорт.</span>
+      </div>
+      <div class="feature-item">
+        <span class="check">✓</span>
+        <span><strong>Приоритетный доступ:</strong> ранние сборки новых модулей до публичного релиза.</span>
+      </div>
+    </div>
+
+    <form id="waitlist-form" action="https://formspree.io/f/mrpkgyyw" method="POST">
+      <input type="email" id="email-input" name="email" placeholder="Ваш рабочий или личный Email..." required>
+      <input type="hidden" name="source" value="MONOLITH PRO Early Access Landing">
+      <button type="submit" id="submit-btn">Запросить инвайт-ключ</button>
     </form>
-    <div class="footer">MONOLITH Engineering • support.monolith.app@proton.me</div>
+
+    <div id="status-box" class="status-box"></div>
+
+    <div class="footer">
+      <span>MONOLITH Engineering</span>
+      <a href="mailto:support.monolith.app@pm.me">support.monolith.app@pm.me</a>
+    </div>
   </div>
+
+  <script>
+    const form = document.getElementById('waitlist-form');
+    const btn = document.getElementById('submit-btn');
+    const statusBox = document.getElementById('status-box');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      btn.textContent = 'Регистрация заявки...';
+      statusBox.style.display = 'none';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          form.style.display = 'none';
+          statusBox.classList.remove('error');
+          statusBox.innerHTML = '<strong>Заявка принята в обработку.</strong><br>Ваш адрес добавлен в лист ожидания. Инвайт-ключ и дистрибутив будут отправлены после верификации.';
+          statusBox.style.display = 'block';
+        } else {
+          throw new Error('Ошибка сервера');
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Запросить инвайт-ключ';
+        statusBox.classList.add('error');
+        statusBox.textContent = 'Не удалось отправить запрос. Проверьте соединение или напишите напрямую в поддержку.';
+        statusBox.style.display = 'block';
+      }
+    });
+  </script>
 </body>
 </html>
